@@ -19,7 +19,10 @@ module.exports = function (grunt) {
     cdnify: 'grunt-google-cdn2'
   });
 
-  grunt.loadNpmTasks('grunt-aws-s3'); 
+  grunt.loadNpmTasks('grunt-aws-s3');
+
+  // Static file middleware for the connect dev/test servers
+  var serveStatic = require('serve-static');
 
   // Configurable paths for the application
   var appConfig = {
@@ -86,16 +89,16 @@ module.exports = function (grunt) {
           open: grunt.option('open') !== false, // pass --no-open to suppress
           middleware: function (connect) {
             return [
-              connect.static('.tmp'),
+              serveStatic('.tmp'),
               connect().use(
                 '/bower_components',
-                connect.static('./bower_components')
+                serveStatic('./bower_components')
               ),
               connect().use(
                 '/app/styles',
-                connect.static('./app/styles')
+                serveStatic('./app/styles')
               ),
-              connect.static(appConfig.app)
+              serveStatic(appConfig.app)
             ];
           }
         }
@@ -105,13 +108,13 @@ module.exports = function (grunt) {
           port: 9001,
           middleware: function (connect) {
             return [
-              connect.static('.tmp'),
-              connect.static('test'),
+              serveStatic('.tmp'),
+              serveStatic('test'),
               connect().use(
                 '/bower_components',
-                connect.static('./bower_components')
+                serveStatic('./bower_components')
               ),
-              connect.static(appConfig.app)
+              serveStatic(appConfig.app)
             ];
           }
         }
