@@ -41,8 +41,5 @@
   },
   "scripts": {
     "test": "grunt test"
-  },
-  "dependencies": {
-    "grunt-google-cdn2": "^0.6.0"
   }
 }
