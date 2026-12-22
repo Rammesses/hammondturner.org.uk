@@ -52,6 +52,15 @@ module.exports = function(config) {
       process.env.KARMA_BROWSER || 'ChromeHeadless'
     ],
 
+    // ChromeHeadlessCI: for CI runners (e.g. GitHub's Ubuntu images), where
+    // Chrome's sandbox can't start, so it has to run without one.
+    customLaunchers: {
+      ChromeHeadlessCI: {
+        base: 'ChromeHeadless',
+        flags: ['--no-sandbox']
+      }
+    },
+
     // Which plugins to enable
     plugins: [
       "karma-chrome-launcher",

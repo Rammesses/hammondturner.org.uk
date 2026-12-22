@@ -1,0 +1,108 @@
+# Build and test every push to any branch. Pushes to master (which, with
+# branch protection, only happen by merging a pull request) also deploy the
+# built site to S3 and invalidate the CloudFront cache.
+#
+# Deploy configuration lives in the `production` environment's variables:
+#   AWS_DEPLOY_ROLE_ARN         IAM role assumed via GitHub OIDC (no stored keys)
+#   S3_BUCKET                   bucket the site is served from
+#   CLOUDFRONT_DISTRIBUTION_ID  distribution in front of the bucket
+name: CI/CD
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch: # re-run by hand; only deploys when run on master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Superseded pushes to a feature branch needn't finish; master runs queue
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+jobs:
+  build:
+    # Branch protection requires this check by name: rename both together
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KARMA_BROWSER: ChromeHeadlessCI
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: make install
+
+      - name: Lint
+        run: make lint
+
+      - name: Test
+        run: make test
+
+      - name: Build
+        run: make build
+
+      - name: Keep the built site for deployment
+        if: github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist/
+          include-hidden-files: true # dist/.well-known
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Deploy to production
+    needs: build
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://hammond-turner.org.uk/
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write # to request the OIDC token that AWS exchanges for the role
+    env:
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: dist
+
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-west-1
+
+      # Upload the revisioned assets first and index.html last, so the live
+      # page never references a file that isn't there yet. Nothing is deleted:
+      # old revisioned files stay, as with the previous grunt deploy.
+      - name: Upload assets
+        # .htaccess is Apache-only and was never uploaded by grunt deploy
+        run: aws s3 sync dist/ "s3://$S3_BUCKET/" --exclude index.html --exclude .htaccess --no-progress
+
+      - name: Upload index.html
+        run: aws s3 cp dist/index.html "s3://$S3_BUCKET/index.html" --no-progress
+
+      - name: Invalidate CloudFront cache
+        run: |
+          id=$(aws cloudfront create-invalidation \
+            --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
+            --paths '/*' --query Invalidation.Id --output text)
+          echo "Created invalidation $id"
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --id "$id"
