@@ -93,8 +93,6 @@ body {
 }
 .jumbotron.about-hero img.hero-image {
   margin: 0.5rem 0 1rem 1.5rem;
-  border: 3px solid #fff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 @media (min-width: 576px) {
   .jumbotron.about-hero {
@@ -161,12 +159,10 @@ body {
     width: calc(100% - 10px);
   }
 }
-.jumbotron.hero img.hero-image {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-}
+
 @media (min-width: 576px) {
   /* Anchor the profile picture to the hero's bottom-right corner so it
-     always overhangs the bottom edge (~21px), however tall the text makes
+     always overhangs the bottom and right edges equally (~21px), however tall the text makes
      the hero. Text keeps clear of it via a right margin, and the hero is
      never shorter than the picture needs. */
   .jumbotron.hero {
@@ -174,17 +170,20 @@ body {
   }
   .jumbotron.hero img.hero-image {
     position: absolute;
-    right: -0.5rem;
+    right: -1.3rem; /* same overhang as below */
     bottom: -1.3rem;
     margin: 0;
   }
   .jumbotron.hero h1,
   .jumbotron.hero p:not(.hero-action) {
-    margin-right: calc(250px - 0.5rem - 2rem + 1.5rem);
+    margin-right: calc(250px - 1.3rem - 2rem + 1.5rem);
   }
 }
 
+/* Profile picture (home and About): thin white border and a soft shadow */
 img.hero-image {
+  border: 3px solid #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   float: right; 
   margin-top: 0.5em;
   margin-right: -2.5em;
