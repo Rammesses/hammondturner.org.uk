@@ -106,3 +106,51 @@ img.banner-image {
     border-bottom: 0;
   }
 }
+
+/* Home page feature cards: equal heights, actions aligned to the bottom */
+.feature-cards > [class*="col-"] {
+  margin-bottom: 1rem;
+}
+.feature-cards .card-body {
+  display: flex;
+  flex-direction: column;
+}
+.feature-cards .card-action {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+/* Social network lozenges */
+.social-lozenges {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.social-lozenge {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.35em 1em;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.15s ease-in-out;
+}
+.social-lozenge:hover,
+.social-lozenge:focus {
+  color: #fff;
+  text-decoration: none;
+  filter: brightness(1.12);
+}
+.social-lozenge .fab,
+.social-lozenge .social-icon {
+  width: 1.1em;
+  height: 1.1em;
+  text-align: center;
+}
+.social-linkedin { background-color: #0a66c2; }
+.social-bluesky  { background-color: #1185fe; }
+.social-mastodon { background-color: #6364ff; }
