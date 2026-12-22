@@ -128,6 +128,25 @@ body {
 .jumbotron.hero img.hero-image {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
+@media (min-width: 576px) {
+  /* Anchor the profile picture to the hero's bottom-right corner so it
+     always overhangs the bottom edge (~21px), however tall the text makes
+     the hero. Text keeps clear of it via a right margin, and the hero is
+     never shorter than the picture needs. */
+  .jumbotron.hero {
+    min-height: 17rem;
+  }
+  .jumbotron.hero img.hero-image {
+    position: absolute;
+    right: -0.5rem;
+    bottom: -1.3rem;
+    margin: 0;
+  }
+  .jumbotron.hero h1,
+  .jumbotron.hero p:not(.hero-action) {
+    margin-right: calc(250px - 0.5rem - 2rem + 1.5rem);
+  }
+}
 
 img.hero-image {
   float: right; 
