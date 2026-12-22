@@ -41,5 +41,10 @@
   },
   "scripts": {
     "test": "grunt test"
+  },
+  "overrides": {
+    "grunt-aws-s3": {
+      "aws-sdk": "^2.1693.0"
+    }
   }
 }
