@@ -53,6 +53,21 @@
             pointer-events: auto;
         }
 
+        /* Badges: only 30% of the circle crosses the centre line (the rest
+           sits on its own card's side), and its top is level with the top
+           of the card's title capitals (24px into the card) */
+        .timeline > li.timeline-inverted > .timeline-badge {
+            margin-left: -15px;
+        }
+
+        /* The badge now sits over the card's edge, so drop the pointer */
+        @media (min-width: 768px) {
+            .timeline > li > .timeline-panel:before,
+            .timeline > li > .timeline-panel:after {
+                display: none;
+            }
+        }
+
         .timeline > li > .timeline-panel {
             width: 46%;
             float: left;
@@ -96,9 +111,9 @@
             font-size: 1.4em;
             text-align: center;
             position: absolute;
-            top: 16px;
+            top: 24px;
             left: 50%;
-            margin-left: -25px;
+            margin-left: -35px;
             background-color: #999999;
             z-index: 100;
             border-top-right-radius: 50%;
@@ -182,21 +197,24 @@
         width: -webkit-calc(100% - 90px);
     }
 
-    ul.timeline > li > .timeline-badge {
-        left: 15px;
+    ul.timeline > li > .timeline-badge,
+    ul.timeline > li.timeline-inverted > .timeline-badge {
+        left: 25px; /* 30% of the badge left of the line at 40px */
         margin-left: 0;
-        top: 16px;
+        top: 24px;
     }
 
     ul.timeline > li > .timeline-panel {
         float: right;
     }
 
+        /* Point the arrow at the middle of the badge (24px + 25px - 15px) */
         ul.timeline > li > .timeline-panel:before {
             border-left-width: 0;
             border-right-width: 15px;
             left: -15px;
             right: auto;
+            top: 34px;
         }
 
         ul.timeline > li > .timeline-panel:after {
@@ -204,5 +222,6 @@
             border-right-width: 14px;
             left: -14px;
             right: auto;
+            top: 35px;
         }
 }
