@@ -83,7 +83,7 @@ module.exports = function (grunt) {
       },
       livereload: {
         options: {
-          open: true,
+          open: grunt.option('open') !== false, // pass --no-open to suppress
           middleware: function (connect) {
             return [
               connect.static('.tmp'),
@@ -118,7 +118,7 @@ module.exports = function (grunt) {
       },
       dist: {
         options: {
-          open: true,
+          open: grunt.option('open') !== false, // pass --no-open to suppress
           base: '<%= yeoman.dist %>'
         }
       }
