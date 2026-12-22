@@ -45,21 +45,16 @@ module.exports = function(config) {
     // web server port
     port: 8080,
 
-    // Start these browsers, currently available:
-    // - Chrome
-    // - ChromeCanary
-    // - Firefox
-    // - Opera
-    // - Safari (only Mac)
-    // - PhantomJS
-    // - IE (only Windows)
+    // Headless Chrome by default. Override with KARMA_BROWSER (e.g.
+    // ChromiumHeadless on Linux distros that ship Chromium but not Chrome,
+    // or Chrome to watch the tests run). CHROME_BIN also works as usual.
     browsers: [
-      "PhantomJS"
+      process.env.KARMA_BROWSER || 'ChromeHeadless'
     ],
 
     // Which plugins to enable
     plugins: [
-      "karma-phantomjs-launcher",
+      "karma-chrome-launcher",
       "karma-jasmine"
     ],
 

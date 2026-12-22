@@ -16,4 +16,8 @@ describe('Controller: AboutCtrl', function () {
       // place here mocked dependencies
     });
   }));
+
+  it('should expose the history index url on the scope', function () {
+    expect(scope.historyIndexUrl).toBe('/history/index.html');
+  });
 });
