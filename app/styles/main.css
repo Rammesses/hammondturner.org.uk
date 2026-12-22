@@ -141,6 +141,10 @@ img.banner-image {
 }
 
 /* Home page feature cards: equal heights, actions aligned to the bottom */
+.feature-cards {
+  /* With the columns' 1rem, matches the 4rem gap above (hero to cards) */
+  margin-bottom: 3rem;
+}
 .feature-cards > [class*="col-"] {
   margin-bottom: 1rem;
 }
