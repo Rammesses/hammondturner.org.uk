@@ -19,7 +19,6 @@ module.exports = function (grunt) {
     postcss: '@lodder/grunt-postcss'
   });
 
-  grunt.loadNpmTasks('grunt-aws-s3');
 
   // Static file middleware for the connect dev/test servers
   var serveStatic = require('serve-static');
@@ -28,9 +27,6 @@ module.exports = function (grunt) {
   var appConfig = {
     app: require('./bower.json').appPath || 'app',
     dist: 'dist',
-    s3AccessKey: grunt.option('s3AccessKey') || '',
-    s3SecretAccessKey: grunt.option('s3SecretAccessKey') || '',
-    s3Bucket: grunt.option('s3Bucket') || 'hammond-turner.org.uk',
   };
 
   // Define the configuration for all the tasks
@@ -398,25 +394,7 @@ module.exports = function (grunt) {
         configFile: 'test/karma.conf.js',
         singleRun: true
       }
-    },
-    
-    aws_s3: {
-            options: {
-                accessKeyId: appConfig.s3AccessKey,
-                secretAccessKey: appConfig.s3SecretAccessKey,
-                bucket: appConfig.s3Bucket,
-                region: 'eu-west-1',
-            },
-            production: {
-              files: [
-                  { expand: true,
-                    dest: '.',
-                    cwd: 'dist/',
-                    src: ['**', '.well-known/**'],
-                    differential: true }
-                    ]
-                  }
-        }
+    }
   });
 
 
@@ -466,7 +444,6 @@ module.exports = function (grunt) {
     'htmlmin'
   ]);
 
-  grunt.registerTask('deploy', ['build', 'aws_s3']);
 
   grunt.registerTask('default', [
     'newer:jshint',
