@@ -181,7 +181,7 @@ button.btn,
 .lozenge:focus {
   color: #fff;
   text-decoration: none;
-  filter: brightness(1.12);
+  filter: brightness(0.88);
 }
 .lozenge .fas:first-child,
 .lozenge .fab,
@@ -194,7 +194,7 @@ button.btn,
   margin-left: auto;
   font-size: 0.85em;
 }
-.lozenge-primary { background-color: #007bff; }
+.lozenge-primary { background-color: #0071eb; }
 .social-linkedin { background-color: #0a66c2; }
-.social-bluesky  { background-color: #1185fe; }
-.social-mastodon { background-color: #6364ff; }
+.social-bluesky  { background-color: #0f74dd; }
+.social-mastodon { background-color: #6061f7; }
