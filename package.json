@@ -2,33 +2,38 @@
   "name": "hammondturnerorguk",
   "private": true,
   "devDependencies": {
-    "grunt": "^1.5.3",
-    "grunt-angular-templates": "^0.5.7",
-    "grunt-autoprefixer": "^2.0.0",
-    "grunt-aws-s3": "^0.14.0",
-    "grunt-cli": "^0.1.13",
+    "@lodder/grunt-postcss": "^3.1.1",
+    "autoprefixer": "^10.7.1",
+    "bower": "^1.8.14",
+    "grunt": "^1.6.3",
+    "grunt-angular-templates": "^1.2.0",
+    "grunt-aws-s3": "^2.0.2",
+    "grunt-cli": "^1.5.0",
     "grunt-concurrent": "^1.0.0",
     "grunt-contrib-clean": "^0.6.0",
     "grunt-contrib-concat": "^0.5.0",
-    "grunt-contrib-connect": "^0.9.0",
+    "grunt-contrib-connect": "^5.0.1",
     "grunt-contrib-copy": "^0.7.0",
     "grunt-contrib-cssmin": "^0.12.0",
-    "grunt-contrib-htmlmin": "^0.4.0",
-    "grunt-contrib-imagemin": "^1.0.0",
-    "grunt-contrib-jshint": "^0.11.0",
-    "grunt-contrib-uglify": "^0.7.0",
-    "grunt-contrib-watch": "^0.6.1",
+    "grunt-contrib-htmlmin": "^3.1.0",
+    "grunt-contrib-jshint": "^3.2.0",
+    "grunt-contrib-uglify": "^5.2.2",
+    "grunt-contrib-watch": "^1.1.0",
     "grunt-filerev": "^2.1.2",
-    "grunt-karma": "*",
+    "grunt-karma": "^4.0.2",
     "grunt-newer": "^1.1.0",
-    "grunt-ng-annotate": "^0.9.2",
-    "grunt-svgmin": "^2.0.0",
+    "grunt-ng-annotate": "^4.0.0",
+    "grunt-svgmin": "^7.0.0",
     "grunt-usemin": "^3.0.0",
-    "grunt-wiredep": "^2.0.0",
+    "grunt-wiredep": "^3.0.1",
+    "jasmine-core": "^4.6.1",
     "jit-grunt": "^0.9.1",
     "jshint-stylish": "^2.0.1",
-    "karma-jasmine": "*",
-    "karma-phantomjs-launcher": "*",
+    "karma": "^6.4.4",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-jasmine": "^5.1.0",
+    "postcss": "^8.5.35",
+    "serve-static": "^1.16.3",
     "time-grunt": "^1.4.0"
   },
   "engines": {
@@ -37,7 +42,20 @@
   "scripts": {
     "test": "grunt test"
   },
-  "dependencies": {
-    "grunt-google-cdn2": "^0.6.0"
+  "overrides": {
+    "grunt-aws-s3": {
+      "aws-sdk": "^2.1693.0",
+      "uuid": "^11.1.1"
+    },
+    "optimist": {
+      "minimist": "^0.2.4"
+    },
+    "jshint": {
+      "minimatch": "^3.1.5"
+    },
+    "globule": {
+      "minimatch": "^3.1.5"
+    },
+    "lodash@^4.0.0": "^4.18.1"
   }
 }
