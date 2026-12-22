@@ -31,6 +31,7 @@ body {
 
 /* Custom page footer */
 .footer {
+  text-align: center;
   padding-top: 19px;
   color: #777;
   border-top: 1px solid #e5e5e5;
@@ -49,6 +50,138 @@ body {
 .jumbotron .btn {
   font-size: 21px;
   padding: 14px 24px;
+}
+
+/* Home page hero: photo background behind a dark scrim so the text stays
+   readable. The scrim is heaviest on the left, where the text sits. The
+   profile picture is an <img> inside the hero, so it renders above both. */
+.jumbotron.hero {
+  /* Double Bootstrap's 2rem: the profile picture hangs below the hero */
+  margin-bottom: 4rem;
+  color: #fff;
+  background-color: #2b3440;
+  background-image:
+    /* Dark only behind the text (which never reaches past ~380px), then
+       clear by 520px so the rest of the beach keeps its sunshine */
+    linear-gradient(90deg, rgba(12, 18, 26, 0.66) 0, rgba(12, 18, 26, 0.55) 380px, rgba(12, 18, 26, 0) 520px),
+    url('../images/hero_banner.jpg');
+  background-size: cover;
+  background-position: center 55%;
+  background-repeat: no-repeat;
+}
+.jumbotron.hero h1,
+.jumbotron.hero p {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 575.98px) {
+  /* Phones: the text spans the full width (over the bright sand on the
+     right), so use an even scrim rather than the left-weighted one */
+  .jumbotron.hero {
+    background-image:
+      linear-gradient(rgba(12, 18, 26, 0.62), rgba(12, 18, 26, 0.62)),
+      url('../images/hero_banner.jpg');
+  }
+}
+
+/* About page hero: top padding matches the side padding, and the profile
+   picture sits inside the box with its top level with the top of the
+   "About Me" capitals (8px into the 48px-high heading line). */
+.jumbotron.about-hero {
+  display: flow-root; /* keep the floated picture inside the box */
+  padding-top: 1rem;
+  padding-bottom: 0;  /* + the last paragraph's 1rem margin = side padding */
+}
+.jumbotron.about-hero img.hero-image {
+  margin: 0.5rem 0 1rem 1.5rem;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+@media (min-width: 576px) {
+  .jumbotron.about-hero {
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  /* The about column is narrowest here: shrink the picture so the heading
+     stays on one line and the text beside it isn't squeezed */
+  .jumbotron.about-hero img.hero-image {
+    width: 180px;
+    height: 180px;
+  }
+}
+@media (max-width: 575.98px) {
+  /* Small enough on phones for the heading to fit alongside */
+  .jumbotron.about-hero img.hero-image {
+    width: 120px;
+    height: 120px;
+    margin-left: 1rem;
+  }
+}
+
+/* Hero action sits at the bottom of the hero, as the card actions do in
+   their cards: as far from the bottom edge as from the side (the hero's
+   2rem side padding; 1rem on phones). The hero's bottom padding reserves
+   room for it (gap + 2.2rem lozenge + space above), so longer hero text
+   simply pushes it down. */
+.jumbotron.hero {
+  position: relative;
+  padding-bottom: 5.2rem;  /* 1rem gap + 2.2rem lozenge + 2rem space */
+}
+.jumbotron.hero .hero-action {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  margin: 0;
+}
+@media (min-width: 576px) {
+  .jumbotron.hero {
+    padding-bottom: 7.2rem;  /* 2rem gap + 2.2rem lozenge + 3rem space */
+  }
+  .jumbotron.hero .hero-action {
+    left: 2rem;
+    right: 2rem;
+    bottom: 2rem;
+  }
+}
+
+/* Hero action: same lozenge as the cards, and the same width as a card
+   lozenge. From the hero's content width (100%): add back the hero's 2x2rem
+   padding and the row's 30px gutter, take a third, then remove the column
+   gutter (30px), card border (2px) and card-body padding (40px). */
+.jumbotron.hero .hero-lozenge {
+  width: calc((100% + 94px) / 3 - 72px);
+  min-width: max-content; /* never wrap the label on narrow tablets */
+}
+@media (max-width: 575.98px) {
+  /* Cards stack full width on phones; the hero's 1rem phone padding leaves
+     it 10px wider than a card's content box */
+  .jumbotron.hero .hero-lozenge {
+    width: calc(100% - 10px);
+  }
+}
+.jumbotron.hero img.hero-image {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+@media (min-width: 576px) {
+  /* Anchor the profile picture to the hero's bottom-right corner so it
+     always overhangs the bottom edge (~21px), however tall the text makes
+     the hero. Text keeps clear of it via a right margin, and the hero is
+     never shorter than the picture needs. */
+  .jumbotron.hero {
+    min-height: 17rem;
+  }
+  .jumbotron.hero img.hero-image {
+    position: absolute;
+    right: -0.5rem;
+    bottom: -1.3rem;
+    margin: 0;
+  }
+  .jumbotron.hero h1,
+  .jumbotron.hero p:not(.hero-action) {
+    margin-right: calc(250px - 0.5rem - 2rem + 1.5rem);
+  }
 }
 
 img.hero-image {
@@ -106,3 +239,69 @@ img.banner-image {
     border-bottom: 0;
   }
 }
+
+/* Home page feature cards: equal heights, actions aligned to the bottom */
+.feature-cards {
+  /* With the columns' 1rem, matches the 4rem gap above (hero to cards) */
+  margin-bottom: 3rem;
+}
+.feature-cards > [class*="col-"] {
+  margin-bottom: 1rem;
+}
+.feature-cards .card-body {
+  display: flex;
+  flex-direction: column;
+}
+.feature-cards .card-action {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+/* Shared corner radius for buttons and lozenges: about half-way
+   between Bootstrap's square-ish buttons and fully rounded pills.
+   (a.btn: Bootstrap loads after this file, so out-rank its .btn-sm/.btn-lg) */
+a.btn,
+button.btn,
+.lozenge {
+  border-radius: 0.625rem;
+}
+
+/* Lozenges: full-width card actions and social network links */
+.lozenges {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.lozenge {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.35em 1em;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.15s ease-in-out;
+}
+.lozenge:hover,
+.lozenge:focus {
+  color: #fff;
+  text-decoration: none;
+  filter: brightness(0.88);
+}
+.lozenge .fas:first-child,
+.lozenge .fab,
+.lozenge .social-icon {
+  width: 1.1em;
+  height: 1.1em;
+  text-align: center;
+}
+.lozenge .lozenge-go {
+  margin-left: auto;
+  font-size: 0.85em;
+}
+.lozenge-primary { background-color: #0071eb; }
+.social-linkedin { background-color: #0a66c2; }
+.social-bluesky  { background-color: #0f74dd; }
+.social-mastodon { background-color: #6061f7; }

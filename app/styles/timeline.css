@@ -2,7 +2,7 @@
     list-style: none;
     padding: 20px 0 20px;
     position: relative;
-    overflow-y: auto;
+    display: flow-root; /* contain floats without clipping (was overflow-y: auto) */
 }
 
     .timeline:before {
@@ -41,12 +41,43 @@
             clear: both;
         }
 
+        /* Overlapping layout (set by the timelineOverlap directive): the
+           directive supplies each card's spacing, and the list items, which
+           span the full width, must not block clicks on the card beneath */
+        .timeline.timeline-overlap > li {
+            margin-bottom: 0;
+            pointer-events: none;
+        }
+
+        .timeline.timeline-overlap > li > * {
+            pointer-events: auto;
+        }
+
+        /* Badges sit centred on their card's inner edge (cards are 46%
+           wide), level with the top of the title capitals (24px into the
+           card) */
+        .timeline > li.timeline-inverted > .timeline-badge {
+            left: calc(54% - 25px);
+        }
+
+        /* Keep the card's text clear of the badge on its edge */
+        .timeline > li.timeline-inverted > .timeline-panel {
+            padding-left: 40px;
+            padding-right: 20px;
+        }
+
+        /* The badge covers the card's edge, so drop the pointer arrow */
+        .timeline > li > .timeline-panel:before,
+        .timeline > li > .timeline-panel:after {
+            display: none;
+        }
+
         .timeline > li > .timeline-panel {
             width: 46%;
             float: left;
             border: 1px solid #d4d4d4;
             border-radius: 2px;
-            padding: 20px;
+            padding: 20px 40px 20px 20px; /* badge on the right edge */
             position: relative;
             -webkit-box-shadow: 0 1px 6px rgba(0, 0, 0, 0.175);
             box-shadow: 0 1px 6px rgba(0, 0, 0, 0.175);
@@ -84,9 +115,9 @@
             font-size: 1.4em;
             text-align: center;
             position: absolute;
-            top: 16px;
-            left: 50%;
-            margin-left: -25px;
+            top: 24px;
+            left: calc(46% - 25px);
+            margin-left: 0;
             background-color: #999999;
             z-index: 100;
             border-top-right-radius: 50%;
@@ -138,6 +169,18 @@
     color: inherit;
 }
 
+.timeline-title {
+    margin-bottom: 0.25rem;
+}
+
+/* Company name as a sub-heading under the role */
+.timeline-company {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #495057;
+}
+
 .timeline-body > p,
 .timeline-body > ul {
     margin-bottom: 0;
@@ -158,14 +201,18 @@
         width: -webkit-calc(100% - 90px);
     }
 
-    ul.timeline > li > .timeline-badge {
-        left: 15px;
+    ul.timeline > li > .timeline-badge,
+    ul.timeline > li.timeline-inverted > .timeline-badge {
+        left: 65px; /* centred on the card's left edge, at 90px */
         margin-left: 0;
-        top: 16px;
+        top: 24px;
     }
 
-    ul.timeline > li > .timeline-panel {
+    ul.timeline > li > .timeline-panel,
+    ul.timeline > li.timeline-inverted > .timeline-panel {
         float: right;
+        padding-left: 40px;
+        padding-right: 20px;
     }
 
         ul.timeline > li > .timeline-panel:before {
@@ -182,3 +229,12 @@
             right: auto;
         }
 }
+
+/* Company brand colours for the timeline badges */
+.timeline > li > .timeline-badge.brand-woodmac   { background-color: #0024ff; } /* Wood Mackenzie blue */
+.timeline > li > .timeline-badge.brand-landmark  { background-color: #e98300; } /* Landmark orange */
+.timeline > li > .timeline-badge.brand-civica    { background-color: #004529; } /* Civica green (2026 logo) */
+.timeline > li > .timeline-badge.brand-mando     { background-color: #0095b6; } /* Mando: cyan (unconfirmed) */
+.timeline > li > .timeline-badge.brand-freelance { background-color: #6c757d; }
+.timeline > li > .timeline-badge.brand-sift      { background-color: #ff5900; } /* Sift orange */
+.timeline > li > .timeline-badge.brand-arthema   { background-color: #2942ad; } /* Arthema royal blue */
