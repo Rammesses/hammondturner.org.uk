@@ -41,6 +41,18 @@
             clear: both;
         }
 
+        /* Overlapping layout (set by the timelineOverlap directive): the
+           directive supplies each card's spacing, and the list items, which
+           span the full width, must not block clicks on the card beneath */
+        .timeline.timeline-overlap > li {
+            margin-bottom: 0;
+            pointer-events: none;
+        }
+
+        .timeline.timeline-overlap > li > * {
+            pointer-events: auto;
+        }
+
         .timeline > li > .timeline-panel {
             width: 46%;
             float: left;
