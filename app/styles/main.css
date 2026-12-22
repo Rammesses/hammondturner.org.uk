@@ -71,6 +71,16 @@ body {
 .jumbotron.hero p {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
+@media (max-width: 575.98px) {
+  /* Phones: the text spans the full width (over the bright sand on the
+     right), so use an even scrim rather than the left-weighted one */
+  .jumbotron.hero {
+    background-image:
+      linear-gradient(rgba(12, 18, 26, 0.62), rgba(12, 18, 26, 0.62)),
+      url('../images/hero_banner.jpg');
+  }
+}
+
 /* Hero action sits at the bottom of the hero, as the card actions do in
    their cards: as far from the bottom edge as from the side (the hero's
    2rem side padding; 1rem on phones). The hero's bottom padding reserves
