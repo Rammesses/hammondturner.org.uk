@@ -93,8 +93,6 @@ body {
 }
 .jumbotron.about-hero img.hero-image {
   margin: 0.5rem 0 1rem 1.5rem;
-  border: 3px solid #fff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 @media (min-width: 576px) {
   .jumbotron.about-hero {
@@ -161,9 +159,7 @@ body {
     width: calc(100% - 10px);
   }
 }
-.jumbotron.hero img.hero-image {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-}
+
 @media (min-width: 576px) {
   /* Anchor the profile picture to the hero's bottom-right corner so it
      always overhangs the bottom edge (~21px), however tall the text makes
@@ -184,7 +180,10 @@ body {
   }
 }
 
+/* Profile picture (home and About): thin white border and a soft shadow */
 img.hero-image {
+  border: 3px solid #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   float: right; 
   margin-top: 0.5em;
   margin-right: -2.5em;
