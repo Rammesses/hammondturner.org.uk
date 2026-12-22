@@ -83,6 +83,40 @@ body {
   }
 }
 
+/* About page hero: top padding matches the side padding, and the profile
+   picture sits inside the box with its top level with the top of the
+   "About Me" capitals (8px into the 48px-high heading line). */
+.jumbotron.about-hero {
+  display: flow-root; /* keep the floated picture inside the box */
+  padding-top: 1rem;
+  padding-bottom: 0;  /* + the last paragraph's 1rem margin = side padding */
+}
+.jumbotron.about-hero img.hero-image {
+  margin: 0.5rem 0 1rem 1.5rem;
+}
+@media (min-width: 576px) {
+  .jumbotron.about-hero {
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  /* The about column is narrowest here: shrink the picture so the heading
+     stays on one line and the text beside it isn't squeezed */
+  .jumbotron.about-hero img.hero-image {
+    width: 180px;
+    height: 180px;
+  }
+}
+@media (max-width: 575.98px) {
+  /* Small enough on phones for the heading to fit alongside */
+  .jumbotron.about-hero img.hero-image {
+    width: 120px;
+    height: 120px;
+    margin-left: 1rem;
+  }
+}
+
 /* Hero action sits at the bottom of the hero, as the card actions do in
    their cards: as far from the bottom edge as from the side (the hero's
    2rem side padding; 1rem on phones). The hero's bottom padding reserves
