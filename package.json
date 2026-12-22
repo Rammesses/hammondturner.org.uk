@@ -45,6 +45,9 @@
   "overrides": {
     "grunt-aws-s3": {
       "aws-sdk": "^2.1693.0"
+    },
+    "optimist": {
+      "minimist": "^0.2.4"
     }
   }
 }
