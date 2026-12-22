@@ -2,7 +2,7 @@
     list-style: none;
     padding: 20px 0 20px;
     position: relative;
-    overflow-y: auto;
+    display: flow-root; /* contain floats without clipping (was overflow-y: auto) */
 }
 
     .timeline:before {
