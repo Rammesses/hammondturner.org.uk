@@ -71,14 +71,20 @@ body {
 .jumbotron.hero p {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
-.jumbotron.hero .btn-primary {
-  background-color: #0062cc;
-  border-color: #0062cc;
+/* Hero action: same lozenge as the cards, and the same width as a card
+   lozenge. From the hero's content width (100%): add back the hero's 2x2rem
+   padding and the row's 30px gutter, take a third, then remove the column
+   gutter (30px), card border (2px) and card-body padding (40px). */
+.jumbotron.hero .hero-lozenge {
+  width: calc((100% + 94px) / 3 - 72px);
+  min-width: max-content; /* never wrap the label on narrow tablets */
 }
-.jumbotron.hero .btn-primary:hover,
-.jumbotron.hero .btn-primary:focus {
-  background-color: #0056b3;
-  border-color: #0056b3;
+@media (max-width: 575.98px) {
+  /* Cards stack full width on phones; the hero's 1rem phone padding leaves
+     it 10px wider than a card's content box */
+  .jumbotron.hero .hero-lozenge {
+    width: calc(100% - 10px);
+  }
 }
 .jumbotron.hero img.hero-image {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
