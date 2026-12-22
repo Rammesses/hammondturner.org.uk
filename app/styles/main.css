@@ -120,24 +120,24 @@ img.banner-image {
   margin-bottom: 0;
 }
 
-/* Shared corner radius for buttons and social lozenges: about half-way
+/* Shared corner radius for buttons and lozenges: about half-way
    between Bootstrap's square-ish buttons and fully rounded pills.
    (a.btn: Bootstrap loads after this file, so out-rank its .btn-sm/.btn-lg) */
 a.btn,
 button.btn,
-.social-lozenge {
+.lozenge {
   border-radius: 0.625rem;
 }
 
-/* Social network lozenges */
-.social-lozenges {
+/* Lozenges: full-width card actions and social network links */
+.lozenges {
   list-style: none;
   padding: 0;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
-.social-lozenge {
+.lozenge {
   display: flex;
   align-items: center;
   gap: 0.5em;
@@ -147,22 +147,24 @@ button.btn,
   text-decoration: none;
   transition: filter 0.15s ease-in-out;
 }
-.social-lozenge:hover,
-.social-lozenge:focus {
+.lozenge:hover,
+.lozenge:focus {
   color: #fff;
   text-decoration: none;
   filter: brightness(1.12);
 }
-.social-lozenge .fab,
-.social-lozenge .social-icon {
+.lozenge .fas:first-child,
+.lozenge .fab,
+.lozenge .social-icon {
   width: 1.1em;
   height: 1.1em;
   text-align: center;
 }
-.social-lozenge .lozenge-go {
+.lozenge .lozenge-go {
   margin-left: auto;
   font-size: 0.85em;
 }
+.lozenge-primary { background-color: #007bff; }
 .social-linkedin { background-color: #0a66c2; }
 .social-bluesky  { background-color: #1185fe; }
 .social-mastodon { background-color: #6364ff; }
