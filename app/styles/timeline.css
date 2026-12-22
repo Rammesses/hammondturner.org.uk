@@ -138,6 +138,18 @@
     color: inherit;
 }
 
+.timeline-title {
+    margin-bottom: 0.25rem;
+}
+
+/* Company name as a sub-heading under the role */
+.timeline-company {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #495057;
+}
+
 .timeline-body > p,
 .timeline-body > ul {
     margin-bottom: 0;
