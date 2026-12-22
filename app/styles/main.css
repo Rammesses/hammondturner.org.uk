@@ -56,6 +56,8 @@ body {
    readable. The scrim is heaviest on the left, where the text sits. The
    profile picture is an <img> inside the hero, so it renders above both. */
 .jumbotron.hero {
+  /* Double Bootstrap's 2rem: the profile picture hangs below the hero */
+  margin-bottom: 4rem;
   color: #fff;
   background-color: #2b3440;
   background-image:
