@@ -93,6 +93,8 @@ body {
 }
 .jumbotron.about-hero img.hero-image {
   margin: 0.5rem 0 1rem 1.5rem;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 @media (min-width: 576px) {
   .jumbotron.about-hero {
