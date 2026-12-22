@@ -91,12 +91,14 @@ jobs:
       # Upload the revisioned assets first and index.html last, so the live
       # page never references a file that isn't there yet. Nothing is deleted:
       # old revisioned files stay, as with the previous grunt deploy.
+      # The bucket has no public-read policy: CloudFront serves each object
+      # through its own public-read ACL, as grunt-aws-s3 used to set.
       - name: Upload assets
         # .htaccess is Apache-only and was never uploaded by grunt deploy
-        run: aws s3 sync dist/ "s3://$S3_BUCKET/" --exclude index.html --exclude .htaccess --no-progress
+        run: aws s3 sync dist/ "s3://$S3_BUCKET/" --exclude index.html --exclude .htaccess --acl public-read --no-progress
 
       - name: Upload index.html
-        run: aws s3 cp dist/index.html "s3://$S3_BUCKET/index.html" --no-progress
+        run: aws s3 cp dist/index.html "s3://$S3_BUCKET/index.html" --acl public-read --no-progress
 
       - name: Invalidate CloudFront cache
         run: |
