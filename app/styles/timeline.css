@@ -79,6 +79,7 @@
             border-radius: 2px;
             padding: 20px 40px 20px 20px; /* badge on the right edge */
             position: relative;
+            background-color: #fff; /* expanded cards cover the line */
             -webkit-box-shadow: 0 1px 6px rgba(0, 0, 0, 0.175);
             box-shadow: 0 1px 6px rgba(0, 0, 0, 0.175);
         }
@@ -288,7 +289,7 @@
    there is more to see in that direction */
 .scroll-hint {
     position: absolute;
-    z-index: 2; /* above the timeline badges */
+    z-index: 200; /* above the timeline badges (z-index 100) */
     width: 2rem;
     height: 2rem;
     margin-left: -1rem; /* the directive sets left to the line's centre */
@@ -324,4 +325,126 @@
 .scroll-hints.can-scroll-down > .scroll-hint-down {
     opacity: 1;
     visibility: visible;
+}
+
+/* Expandable cards (the timelineDetails directive): clicking a badge opens
+   its card, which widens across both sides of the timeline and unfurls its
+   hidden detail. The badge moves to the card's centre, and the heading and
+   summary drop below it and fill the card's width; timelineOverlap pushes the cards below down. */
+.timeline > li > .timeline-badge {
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.timeline > li > .timeline-badge:hover,
+.timeline > li > .timeline-badge:focus-visible,
+.timeline > li.timeline-expanded > .timeline-badge {
+    transform: scale(1.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.timeline > li > .timeline-badge:focus {
+    outline: none;
+}
+
+.timeline > li > .timeline-badge:focus-visible {
+    outline: 3px solid rgba(0, 123, 255, 0.5);
+    outline-offset: 2px;
+}
+
+/* Detail unfurls from zero height (grid rows animate from 0fr to 1fr) */
+.timeline-detail {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden; /* out of reach of keyboard and screen readers */
+    transition: grid-template-rows 0.3s ease, visibility 0.3s;
+}
+
+.timeline > li.timeline-expanded .timeline-detail {
+    grid-template-rows: 1fr;
+    visibility: visible;
+}
+
+.timeline-detail-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* A rule between the summary and the detail */
+.timeline-detail-inner::before {
+    content: "";
+    display: block;
+    margin: 1rem 0;
+    border-top: 1px solid #e5e5e5;
+}
+
+/* (the detail's lists sit inside the timeline's list, so undo the nested
+   list styles) */
+.timeline-detail-inner ul {
+    list-style-type: disc;
+    margin-bottom: 1rem;
+}
+
+.timeline-detail-inner > :last-child {
+    margin-bottom: 0;
+}
+
+/* The badge covers the card's edge, so drop the pointer arrows (this
+   out-ranks the arrow rules above, which otherwise switch them back on;
+   an open card's badge no longer covers them) */
+ul.timeline > li > .timeline-panel:before,
+ul.timeline > li > .timeline-panel:after {
+    display: none;
+}
+
+/* Two-sided layout: the open card spans the full width */
+@media (min-width: 768px) {
+    .timeline > li > .timeline-panel {
+        transition: width 0.3s ease, padding 0.3s ease;
+    }
+
+    .timeline > li > .timeline-panel > .timeline-heading {
+        transition: margin-top 0.3s ease;
+    }
+
+    .timeline > li > .timeline-badge {
+        transition: transform 0.2s, box-shadow 0.2s, left 0.3s ease;
+    }
+
+    /* An open card's badge slides from its edge to the card's centre */
+    .timeline > li.timeline-expanded > .timeline-badge,
+    .timeline > li.timeline-inverted.timeline-expanded > .timeline-badge {
+        left: calc(50% - 25px);
+    }
+
+    .timeline.timeline-animating > li {
+        transition: margin-top 0.3s ease;
+    }
+
+    .timeline > li.timeline-expanded > .timeline-panel,
+    .timeline > li.timeline-inverted.timeline-expanded > .timeline-panel {
+        width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    /* The heading (and the summary after it) drops below the badge, which
+       ends 74px down the card (top 24px, 50px tall): 20px of padding plus
+       this margin leaves a 16px gap. Its width follows the card's. */
+    .timeline > li.timeline-expanded > .timeline-panel > .timeline-heading {
+        margin-top: 70px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline > li > .timeline-badge,
+    .timeline > li > .timeline-panel,
+    .timeline > li > .timeline-panel > .timeline-heading,
+    .timeline.timeline-animating > li,
+    .timeline-detail {
+        transition: none;
+    }
 }

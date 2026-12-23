@@ -98,7 +98,16 @@ angular.module('hammondTurnerorgukApp')
         }
         schedule();
 
+        // Content that grows or shrinks (such as a card opening) changes
+        // what's left to scroll
+        var observer;
+        if ($window.ResizeObserver && body.firstElementChild) {
+          observer = new $window.ResizeObserver(schedule);
+          observer.observe(body.firstElementChild);
+        }
+
         scope.$on('$destroy', function () {
+          if (observer) { observer.disconnect(); }
           body.removeEventListener('scroll', onScroll);
           body.removeEventListener('mousemove', onMouseMove);
           body.removeEventListener('mouseleave', onMouseLeave);
