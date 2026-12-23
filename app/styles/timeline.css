@@ -238,3 +238,90 @@
 .timeline > li > .timeline-badge.brand-freelance { background-color: #6c757d; }
 .timeline > li > .timeline-badge.brand-sift      { background-color: #ff5900; } /* Sift orange */
 .timeline > li > .timeline-badge.brand-arthema   { background-color: #2942ad; } /* Arthema royal blue */
+
+/* Timeline frame (About page): the home page card frame. On wide screens
+   it scrolls independently and is as tall as the left column (the row
+   stretches the column to match it) or the window less the footer (the
+   fillViewport directive sets the column's min-height), whichever is
+   bigger. Absolute positioning keeps the timeline out of the row height. */
+.timeline-frame {
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 992px) {
+    .timeline-column {
+        position: relative;
+    }
+
+    /* (out-ranks Bootstrap's .card position, which loads after this file) */
+    .timeline-column > .timeline-frame {
+        position: absolute;
+        top: 0;
+        right: 15px; /* the column's gutter padding */
+        bottom: 1rem; /* clear of the footer's top border */
+        left: 15px;
+        margin-bottom: 0;
+    }
+
+    .timeline-frame > .card-body {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        min-height: 0;
+    }
+}
+
+/* Scroll hints (the scrollHints directive sets the state classes). The
+   scrollbar stays hidden, keeping its thin gutter so nothing shifts, until
+   the pointer is over it or the pane is scrolling. Browsers without
+   scrollbar-color (Safari) keep their own overlay scrollbars. */
+.scroll-hints-body {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.scroll-hints.is-scrolling > .scroll-hints-body,
+.scroll-hints.scrollbar-hover > .scroll-hints-body {
+    scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+}
+
+/* Up and down chevrons, centred on the timeline's line, shown only while
+   there is more to see in that direction */
+.scroll-hint {
+    position: absolute;
+    z-index: 2; /* above the timeline badges */
+    width: 2rem;
+    height: 2rem;
+    margin-left: -1rem; /* the directive sets left to the line's centre */
+    left: 50%;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.125); /* the card border */
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    color: #6c757d;
+    font-size: 0.8rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s, color 0.2s;
+}
+
+.scroll-hint:hover,
+.scroll-hint:focus {
+    color: #212529;
+}
+
+.scroll-hint-up {
+    top: 0.5rem;
+}
+
+.scroll-hint-down {
+    bottom: 0.5rem;
+}
+
+.scroll-hints.can-scroll-up > .scroll-hint-up,
+.scroll-hints.can-scroll-down > .scroll-hint-down {
+    opacity: 1;
+    visibility: visible;
+}
