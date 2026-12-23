@@ -8,9 +8,8 @@
  * aria-controls names the card's hidden `.timeline-detail`) opens that card
  * and closes any other: the card gets `timeline-expanded`, which
  * timeline.css uses to widen it across both sides and unfurl its detail.
- * Clicking the badge again closes it, as does scrolling the badge's centre
- * out of view (the scrolling pane, or the window); it doesn't reopen when
- * scrolled back. timelineOverlap is told to follow the animation, so the
+ * Clicking the badge again closes it, as does scrolling well past it (see
+ * onScroll); it doesn't reopen when scrolled back. timelineOverlap is told to follow the animation, so the
  * cards below are pushed down (and pulled back up).
  *
  *   <ul class="timeline" timeline-overlap timeline-details>
@@ -128,18 +127,27 @@ angular.module('hammondTurnerorgukApp')
           show(badge.getAttribute('aria-expanded') === 'true' ? null : badge);
         }
 
-        // Close the open card once its badge's centre scrolls out of the
-        // visible area. It stays closed when scrolled back into view.
+        // Close the open card once the reader has scrolled well past it
+        // (in the scrolling pane, or the window): the bottom of the NEXT
+        // card has gone above the top edge, or the top of the PREVIOUS card
+        // has gone below the bottom edge. An open card can be taller than
+        // the area, so the card itself (or its badge) leaving isn't enough.
+        // With no next or previous card, the open card's own edge counts.
+        // It stays closed when scrolled back into view.
         function onScroll() {
           if (busy) { return; }
           var open = badges().filter(function (b) {
             return b.getAttribute('aria-expanded') === 'true';
           })[0];
           if (!open) { return; }
+          var li = open.parentNode;
+          var next = li.nextElementSibling || li;
+          var previous = li.previousElementSibling || li;
           var area = visibleArea(scroller());
-          var r = open.getBoundingClientRect();
-          var centre = (r.top + r.bottom) / 2;
-          if (centre < area.top || centre > area.bottom) { show(null); }
+          if (next.getBoundingClientRect().bottom < area.top ||
+              previous.getBoundingClientRect().top > area.bottom) {
+            show(null);
+          }
         }
 
         ul.addEventListener('click', onClick);
