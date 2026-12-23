@@ -31,3 +31,34 @@ describe('Directive: timelineOverlap', function () {
     expect(li[2].style.marginTop).toBe('-60px');
   });
 });
+
+describe('Directive: timelineOverlap with an expanded card', function () {
+
+  beforeEach(module('hammondTurnerorgukApp'));
+
+  var element;
+
+  beforeEach(inject(function ($compile, $rootScope, $timeout) {
+    element = angular.element(
+      '<ul timeline-overlap="0.3" timeline-overlap-min-width="0" style="list-style:none;margin:0;padding:0">' +
+      '<li style="height:100px;margin:0"></li>' +
+      '<li class="timeline-expanded" style="height:200px;margin:0"></li>' +
+      '<li style="height:100px;margin:0"></li>' +
+      '<li style="height:100px;margin:0"></li>' +
+      '</ul>');
+    angular.element(document.body).append(element);
+    $compile(element)($rootScope.$new());
+    $timeout.flush();
+  }));
+
+  afterEach(function () { element.remove(); });
+
+  it('overlaps nothing above or below the expanded card', function () {
+    var li = element.find('li');
+    // the expanded card and the card after it each start 20px clear
+    expect(li[1].style.marginTop).toBe('20px');
+    expect(li[2].style.marginTop).toBe('20px');
+    // the cards after that overlap as usual
+    expect(li[3].style.marginTop).toBe('-30px');
+  });
+});
