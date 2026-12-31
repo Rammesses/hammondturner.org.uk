@@ -194,12 +194,22 @@ img.hero-image {
   border-bottom-left-radius: 1.5em;
 }
 
+/* Side bar picture (Speaking): the profile picture's border and shadow */
 img.leftbar-image {
   width: 100%;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   border-top-left-radius: 0.5em;
   border-bottom-right-radius: 0.5em;
   border-top-right-radius: 1.5em;
   border-bottom-left-radius: 1.5em;
+}
+
+/* Sessionize logo (Speaking): its natural size, but never wider than the
+   side bar it's in, which is narrower on tablets */
+img.sessionize-logo {
+  max-width: 100%;
+  height: auto;
 }
 
 img.banner-image {

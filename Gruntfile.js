@@ -145,7 +145,7 @@ module.exports = function (grunt) {
         options: {
           jshintrc: 'test/.jshintrc'
         },
-        src: ['test/spec/{,*/}*.js']
+        src: ['test/mock/{,*/}*.js', 'test/spec/{,*/}*.js']
       }
     },
 
