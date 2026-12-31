@@ -13,6 +13,9 @@ module.exports = function (grunt) {
   require('time-grunt')(grunt);
 
   // Automatically load required Grunt tasks
+  // Let grunt-usemin run on lodash 4
+  require('./tasks/lib/usemin-lodash');
+
   // htmlmin and ngtemplates are local tasks in tasks/
   require('jit-grunt')(grunt, {
     useminPrepare: 'grunt-usemin',
