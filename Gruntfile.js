@@ -13,10 +13,12 @@ module.exports = function (grunt) {
   require('time-grunt')(grunt);
 
   // Automatically load required Grunt tasks
+  // htmlmin and ngtemplates are local tasks in tasks/
   require('jit-grunt')(grunt, {
     useminPrepare: 'grunt-usemin',
-    ngtemplates: 'grunt-angular-templates',
     postcss: '@lodder/grunt-postcss'
+  })({
+    customTasksDir: 'tasks'
   });
 
 
@@ -132,6 +134,7 @@ module.exports = function (grunt) {
       all: {
         src: [
           'Gruntfile.js',
+          'tasks/{,*/}*.js',
           '<%= yeoman.app %>/scripts/{,*/}*.js'
         ]
       },
@@ -300,8 +303,7 @@ module.exports = function (grunt) {
         options: {
           collapseWhitespace: true,
           conservativeCollapse: true,
-          collapseBooleanAttributes: true,
-          removeCommentsFromCDATA: true
+          collapseBooleanAttributes: true
         },
         files: [{
           expand: true,
