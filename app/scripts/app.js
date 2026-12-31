@@ -32,9 +32,7 @@ angular
         controllerAs: 'about'
       })
       .when('/speaking', {
-        templateUrl: 'views/speaking.html',
-        controller: 'SpeakingCtrl',
-        controllerAs: 'speaking'
+        templateUrl: 'views/speaking.html'
       })
       .when('/history/:param', {
         templateUrl: 'views/history.html',
