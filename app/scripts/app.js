@@ -27,17 +27,10 @@ angular
         controllerAs: 'main'
       })
       .when('/about', {
-        templateUrl: 'views/about.html',
-        controller: 'AboutCtrl',
-        controllerAs: 'about'
+        templateUrl: 'views/about.html'
       })
       .when('/speaking', {
         templateUrl: 'views/speaking.html'
-      })
-      .when('/history/:param', {
-        templateUrl: 'views/history.html',
-        controller: 'HistoryCtrl',
-        controllerAs: 'history'
       })
       .otherwise({
         redirectTo: '/'
