@@ -45,6 +45,19 @@ describe('Directive: scrollHints', function () {
     expect(element.hasClass('can-scroll-down')).toBe(false);
   });
 
+  // 80% of the pane's height, but at least 100px: this pane is 100px high
+  it('scrolls down when the down chevron is clicked', function () {
+    body.scrollBy = jasmine.createSpy('scrollBy');
+    element[0].querySelector('.scroll-hint-down').click();
+    expect(body.scrollBy).toHaveBeenCalledWith({ top: 100, behavior: 'smooth' });
+  });
+
+  it('scrolls up when the up chevron is clicked', function () {
+    body.scrollBy = jasmine.createSpy('scrollBy');
+    element[0].querySelector('.scroll-hint-up').click();
+    expect(body.scrollBy).toHaveBeenCalledWith({ top: -100, behavior: 'smooth' });
+  });
+
   it('marks the pane as scrolling until it has been idle for a second', function () {
     scrollTo(50);
     expect(element.hasClass('is-scrolling')).toBe(true);

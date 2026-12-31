@@ -35,7 +35,10 @@ module.exports = function(config) {
       // endbower
       "app/scripts/**/*.js",
       "test/mock/**/*.js",
-      "test/spec/**/*.js"
+      "test/spec/**/*.js",
+      // views and stylesheets that specs load as fixtures (test/mock/fixtures.js)
+      { pattern: "app/views/**/*.html", included: false },
+      { pattern: "app/styles/**/*.css", included: false }
     ],
 
     // list of files / patterns to exclude
