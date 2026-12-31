@@ -6,7 +6,6 @@
     "autoprefixer": "^10.7.1",
     "bower": "^1.8.14",
     "grunt": "^1.6.3",
-    "grunt-angular-templates": "^1.2.0",
     "grunt-cli": "^1.5.0",
     "grunt-concurrent": "^1.0.0",
     "grunt-contrib-clean": "^0.6.0",
@@ -14,7 +13,6 @@
     "grunt-contrib-connect": "^5.0.1",
     "grunt-contrib-copy": "^0.7.0",
     "grunt-contrib-cssmin": "^5.0.0",
-    "grunt-contrib-htmlmin": "^3.1.0",
     "grunt-contrib-jshint": "^3.2.0",
     "grunt-contrib-uglify": "^5.2.2",
     "grunt-contrib-watch": "^1.1.0",
@@ -25,6 +23,7 @@
     "grunt-svgmin": "^7.0.0",
     "grunt-usemin": "^3.0.0",
     "grunt-wiredep": "^3.0.1",
+    "html-minifier": "^5.8.4",
     "jasmine-core": "^4.6.1",
     "jit-grunt": "^0.9.1",
     "jshint-stylish": "^2.0.1",
@@ -36,7 +35,7 @@
     "time-grunt": "^1.4.0"
   },
   "engines": {
-    "node": ">=0.10.0"
+    "node": ">=22.13"
   },
   "scripts": {
     "test": "grunt test"
@@ -46,12 +45,17 @@
       "minimist": "^0.2.4"
     },
     "jshint": {
-      "minimatch": "^3.1.5"
+      "minimatch": "^3.1.5",
+      "htmlparser2": "^12.0.0"
     },
     "globule": {
       "minimatch": "^3.1.5"
     },
     "lodash@^4.0.0": "^4.18.1",
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "css-select": "^7.0.0",
+    "grunt-usemin": {
+      "lodash": "^4.18.1"
+    }
   }
 }
